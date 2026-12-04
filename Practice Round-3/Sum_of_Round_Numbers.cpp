@@ -40,6 +40,28 @@ using pbds = tree<T, null_type, less<T>, rb_tree_tag, tree_order_statistics_node
 
 
 void solve() {
+    int n; cin >> n;
+
+    int x=n;
+    int cnt=0;
+    while(x>0){
+        if(x%10!=0){
+            cnt++;
+        }
+        x/=10;
+    }
+    cout << cnt << endl;
+    
+    int p=1;
+    while(n>0){
+        int digit=n%10;
+        n/=10;
+        if(digit!=0){
+            cout << digit*p << " ";
+        }
+        p*=10;
+    }
+    cout << endl;
     
 }
 
@@ -47,7 +69,7 @@ void solve() {
 int main() {
     fast();
     int t = 1;
-    // cin >> t;
+    cin >> t;
     while(t--){
         solve();
     }
